@@ -32,6 +32,9 @@ services:
       - EN_PROMETHEUS_PORT=${METRICS_PORT:-3322}
       - EN_HEALTHCHECK_PORT=3081
       - EN_PRUNING_ENABLED=true
+# Without this the node uses the binary's built-in default, which only kept ~34h (~50k blocks) on Abstract.
+# PRUNING_RETENTION from .env is not used here because abstract.yml replaces era.yml.
+      - EN_PRUNING_DATA_RETENTION_SEC=${ABSTRACT_PRUNING_RETENTION_SEC:-604800}
       - EN_SNAPSHOTS_RECOVERY_ENABLED=true
       - EN_SNAPSHOTS_OBJECT_STORE_BUCKET_BASE_URL=raas-abstract-mainnet-external-node-snapshots
       - EN_SNAPSHOTS_OBJECT_STORE_MODE=GCSAnonymousReadOnly
